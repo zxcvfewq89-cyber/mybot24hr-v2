@@ -883,7 +883,7 @@ class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเค�
             color=0x57F287,
         )
         emb.set_thumbnail(url=profile["avatar"])
-        emb.set_footer(text=f"made by Tidcram")
+        emb.set_footer(text=f"made by tamarind_2007")
         await interaction.followup.send(embed=emb, view=GuildSelectorView(self.bot_ref, uid), ephemeral=True)
 
 class ConfigModal(discord.ui.Modal, title="ตั้งค่าแผง & แอดมิน • Tidcram"):
