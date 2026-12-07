@@ -1200,13 +1200,23 @@ async def cmd_config(interaction: discord.Interaction):
 
 
 # ==========================================
-# 🌐 Web Server หลอก Render (แก้ปัญหา No open ports)
+# 🌐 Web Server หลอก Render (แก้ปัญหา No open ports & HEAD error)
 # ==========================================
 class DummyHandler(BaseHTTPRequestHandler):
+    # ✅ รองรับ GET
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"Bot is alive!")
+
+    # ✅ เพิ่ม do_HEAD เพื่อแก้ Error 501
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
+
+    # ✅ ปิด log ขยะของ server
+    def log_message(self, format, *args):
+        pass
 
 def run_dummy_server():
     port = int(os.getenv("PORT", 8080))
