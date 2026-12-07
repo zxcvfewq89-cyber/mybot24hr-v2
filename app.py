@@ -11,7 +11,6 @@ from discord.ext import commands
 
 # ==========================================
 # ⚠️ ความปลอดภัย: ห้ามฝัง Token ตรงๆ ในโค้ด!
-# ใช้ DISCORD_BOT_TOKEN ตามของเดิม
 # ==========================================
 BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "") 
 CFG_PATH = "cloner_config.json"
@@ -19,7 +18,7 @@ DEFAULT_GIF_URL = "https://www.image2url.com/r2/default/gifs/1796629733805-158cf
 BOT_CREATOR_ID = 1515295601154068516
 
 # ==========================================
-# 🎨 อิโมจิ (ชุดที่ขึ้นแล้ว)
+# 🎨 อิโมจิ 
 # ==========================================
 IC_MAIN = "<a:Crown_9:1512082823366836294>"          
 IC_ON = "<a:emoji_108:1570040327459577879>"          
@@ -1138,8 +1137,11 @@ class ClonerBot(commands.Bot):
 
 client = ClonerBot()
 
+# ✅ เพิ่ม defer ให้กับคำสั่ง /panel
 @client.tree.command(name="panel", description="เปิดแผงควบคุมก๊อปเซิร์ฟเวอร์")
 async def cmd_panel(interaction: discord.Interaction):
+    await interaction.response.defer(ephemeral=False) # ซื้อเวลาให้ Discord
+    
     cfg = read_cfg()
     emb = discord.Embed(
         title=f"SERVER CLONER PANEL",
@@ -1149,7 +1151,7 @@ async def cmd_panel(interaction: discord.Interaction):
     emb.set_footer(text="👑 made by KINGPOK9")
     gif_url = cfg.get("gif_url") or DEFAULT_GIF_URL
     emb.set_image(url=gif_url)
-    await interaction.response.send_message(embed=emb, view=ClonerPanelView(client))
+    await interaction.followup.send(embed=emb, view=ClonerPanelView(client)) # ใช้ followup
 
     if is_bot_admin(interaction, cfg):
         missing_logs = []
@@ -1165,11 +1167,14 @@ async def cmd_panel(interaction: discord.Interaction):
             )
             await interaction.followup.send(warn_txt, ephemeral=True)
 
+# ✅ เพิ่ม defer ให้กับคำสั่ง /config
 @client.tree.command(name="config", description="ตั้งค่าบอทก๊อปเซิร์ฟเวอร์และแอดมิน")
 async def cmd_config(interaction: discord.Interaction):
+    await interaction.response.defer(ephemeral=True) # ซื้อเวลาให้ Discord
+    
     cfg, added_owner = sync_guild_owner_admin(interaction)
     if not is_bot_admin(interaction, cfg):
-        await interaction.response.send_message(f"{IC_OFF} คำสั่งนี้สำหรับแอดมินบอทเท่านั้น", ephemeral=True)
+        await interaction.followup.send(f"{IC_OFF} คำสั่งนี้สำหรับแอดมินบอทเท่านั้น", ephemeral=True) # ใช้ followup
         return
 
     owner_note = f"{IC_ON} ตรวจพบว่าเป็นเจ้าของเซิร์ฟเวอร์ -> แอด <@{interaction.user.id}> เป็นแอดมินบอทให้อัตโนมัติแล้ว\n" if added_owner else ""
@@ -1191,7 +1196,7 @@ async def cmd_config(interaction: discord.Interaction):
         color=0x2B2D31,
     )
     emb.set_footer(text="👑 made by KINGPOK9")
-    await interaction.response.send_message(embed=emb, view=AdminPanelView(), ephemeral=True)
+    await interaction.followup.send(embed=emb, view=AdminPanelView(), ephemeral=True) # ใช้ followup
 
 
 # ==========================================
