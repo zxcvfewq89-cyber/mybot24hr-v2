@@ -188,7 +188,7 @@ async def send_log(bot, ch_id, title: str, lines: list[str], color: int, thumb: 
         return
     try:
         emb = discord.Embed(title=title, description="\n".join(lines), color=color)
-        emb.set_footer(text=f"{IC_MAIN} made by Tidcram")
+        emb.set_footer(text=f"{IC_MAIN} made by tamarind_2007")
         if thumb:
             emb.set_thumbnail(url=thumb)
         await ch.send(embed=emb)
@@ -571,7 +571,7 @@ def build_toggle_embed(opts: dict) -> discord.Embed:
         ),
         color=0x2B2D31,
     )
-    emb.set_footer(text=f"{IC_MAIN} made by Tidcram")
+    emb.set_footer(text=f"{IC_MAIN} made by tamarind_2007")
     return emb
 
 class ToggleOptionsView(discord.ui.View):
@@ -1113,7 +1113,7 @@ class ClonerPanelView(discord.ui.View):
         alerts = pop_alerts(uid)
         extra = (f"{IC_MAIN} **แจ้งเตือนส่วนตัว:**\n" + "\n".join(alerts) + "\n\n") if alerts else ""
         await interaction.response.send_message(
-            f"{extra}**วิธีใช้ (made by Tidcram)**\n"
+            f"{extra}**วิธีใช้ (made by tamarind_2007)**\n"
             f"{IC_MAIN} 1. กด **ยืนยันโทเคน** เพื่อเช็กแอคและดึงรายชื่อเซิร์ฟ\n"
             f"{IC_MAIN} 2. กด **เปิด/ปิดรายการก๊อป** แล้วกดปุ่มสลับ {IC_ON} เปิด / {IC_OFF} ปิด ได้ทันที\n"
             f"{IC_MAIN} 3. กด **ตั้งค่าก๊อป / เริ่มทำงาน** ใส่หรือเลือก ID เซิฟต้นทาง (เซิฟเขา) และเซิฟปลายทาง (เซิฟเรา) แล้วกดส่ง\n"
@@ -1187,7 +1187,7 @@ async def cmd_config(interaction: discord.Interaction):
         ),
         color=0x2B2D31,
     )
-    emb.set_footer(text=f"{IC_MAIN} made by Tidcram")
+    emb.set_footer(text=f"{IC_MAIN} made by tamarind_2007")
     await interaction.response.send_message(embed=emb, view=AdminPanelView(), ephemeral=True)
 
 
