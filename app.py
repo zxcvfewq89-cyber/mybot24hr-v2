@@ -9,7 +9,6 @@ from discord.ext import commands
 
 # ==========================================
 # ⚠️ ความปลอดภัย: ห้ามฝัง Token ตรงๆ ในโค้ด!
-# ให้ตั้งค่าใน Environment Variable บน Bot Hosting แทน
 # ==========================================
 BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "") 
 CFG_PATH = "cloner_config.json"
@@ -17,9 +16,9 @@ DEFAULT_GIF_URL = "https://www.image2url.com/r2/default/gifs/1796629733805-158cf
 BOT_CREATOR_ID = 1515295601154068516
 
 # ==========================================
-# 🎨 อิโมจิ (แก้ไขตามที่เจ้าของกำหนด)
+# 🎨 อิโมจิ (เปลี่ยน IC_MAIN เป็น emoji_18)
 # ==========================================
-IC_MAIN = "<a:emoji_6:1524768207842574387>"
+IC_MAIN = "<a:emoji_18:1524583867821064274>"
 IC_ON = "<a:dot_green:1544757432134140024>"
 IC_OFF = "<a:dot_red:1544757436249014503>"
 
@@ -33,7 +32,7 @@ EM_BTN_GUIDE = discord.PartialEmoji(name="emoji_38", id=1410748094420750406, ani
 DEFAULT_PANEL_TEXT = (
     f"{IC_MAIN} **Server Cloner** {IC_MAIN}\n"
     f"{IC_MAIN} กดยืนยันโทเคน แล้วเลือกเปิด/ปิดรายการก๊อปได้ทันที {IC_MAIN}\n"
-    f"{IC_MAIN} made by Tidcram {IC_MAIN}"
+    f"{IC_MAIN} made by tamarind_2007 {IC_MAIN}"
 )
 
 DEFAULT_OPTS = {
@@ -628,7 +627,7 @@ class ToggleOptionsView(discord.ui.View):
     async def btn_guild_info(self, interaction: discord.Interaction, button: discord.ui.Button):
         await self._toggle_key(interaction, "guild_info")
 
-class CloneTargetModal(discord.ui.Modal, title=f"{IC_MAIN} ตั้งค่าก๊อป / เริ่มทำงาน • Tidcram"):
+class CloneTargetModal(discord.ui.Modal, title="ตั้งค่าก๊อป / เริ่มทำงาน • Tidcram"):
     src_id_in = discord.ui.TextInput(
         label="ID เซิร์ฟต้นทาง (เซิฟเขา)",
         style=discord.TextStyle.short,
@@ -739,7 +738,7 @@ class GuildSelectorView(discord.ui.View):
 
         if src_opts:
             self.src_select = discord.ui.Select(
-                placeholder=f"{IC_MAIN} เลือกเซิร์ฟต้นทาง (เซิฟเขา)",
+                placeholder=f"เลือกเซิร์ฟต้นทาง (เซิฟเขา)",
                 options=src_opts,
                 row=0,
             )
@@ -748,7 +747,7 @@ class GuildSelectorView(discord.ui.View):
 
         if dst_opts:
             self.dst_select = discord.ui.Select(
-                placeholder=f"{IC_MAIN} เลือกเซิร์ฟปลายทาง (เซิฟเรา)",
+                placeholder=f"เลือกเซิร์ฟปลายทาง (เซิฟเรา)",
                 options=dst_opts,
                 row=1,
             )
@@ -792,7 +791,7 @@ class GuildSelectorView(discord.ui.View):
     async def btn_run_clone(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.send_modal(CloneTargetModal(self.bot_ref, self.uid))
 
-class TokenVerifyModal(discord.ui.Modal, title=f"{IC_MAIN} ยืนยันโทเคนบัญชี • Tidcram"):
+class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเคนบัญชี • Tidcram"):
     tok_in = discord.ui.TextInput(
         label="โทเคนบัญชี Discord",
         style=discord.TextStyle.short,
@@ -871,7 +870,7 @@ class TokenVerifyModal(discord.ui.Modal, title=f"{IC_MAIN} ยืนยันโ
         )
 
         emb = discord.Embed(
-            title=f"{IC_MAIN} ยืนยันแล้ว • {profile['name']}",
+            title=f"ยืนยันแล้ว • {profile['name']}",
             description=(
                 f"{IC_MAIN} บัญชี: **{profile['name']}** (`@{profile['tag']}`)\n"
                 f"{IC_MAIN} เซิร์ฟในบัญชี: **{profile['guild_count']}** เซิร์ฟ\n"
@@ -881,10 +880,10 @@ class TokenVerifyModal(discord.ui.Modal, title=f"{IC_MAIN} ยืนยันโ
             color=0x57F287,
         )
         emb.set_thumbnail(url=profile["avatar"])
-        emb.set_footer(text=f"{IC_MAIN} made by Tidcram")
+        emb.set_footer(text=f"made by Tidcram")
         await interaction.followup.send(embed=emb, view=GuildSelectorView(self.bot_ref, uid), ephemeral=True)
 
-class ConfigModal(discord.ui.Modal, title=f"{IC_MAIN} ตั้งค่าแผง & แอดมิน • Tidcram"):
+class ConfigModal(discord.ui.Modal, title="ตั้งค่าแผง & แอดมิน • Tidcram"):
     panel_in = discord.ui.TextInput(label="ข้อความในแผง", style=discord.TextStyle.paragraph, required=False)
     gif_in = discord.ui.TextInput(label="ลิงก์ GIF ในแผง", style=discord.TextStyle.short, required=False)
     admins_in = discord.ui.TextInput(
@@ -1111,7 +1110,7 @@ class ClonerPanelView(discord.ui.View):
         alerts = pop_alerts(uid)
         extra = (f"{IC_MAIN} **แจ้งเตือนส่วนตัว:**\n" + "\n".join(alerts) + "\n\n") if alerts else ""
         await interaction.response.send_message(
-            f"{extra}{IC_MAIN} **วิธีใช้ (made by Tidcram)**\n"
+            f"{extra}**วิธีใช้ (made by Tidcram)**\n"
             f"{IC_MAIN} 1. กด **ยืนยันโทเคน** เพื่อเช็กแอคและดึงรายชื่อเซิร์ฟ\n"
             f"{IC_MAIN} 2. กด **เปิด/ปิดรายการก๊อป** แล้วกดปุ่มสลับ {IC_ON} เปิด / {IC_OFF} ปิด ได้ทันที\n"
             f"{IC_MAIN} 3. กด **ตั้งค่าก๊อป / เริ่มทำงาน** ใส่หรือเลือก ID เซิฟต้นทาง (เซิฟเขา) และเซิฟปลายทาง (เซิฟเรา) แล้วกดส่ง\n"
@@ -1137,7 +1136,7 @@ client = ClonerBot()
 async def cmd_panel(interaction: discord.Interaction):
     cfg = read_cfg()
     emb = discord.Embed(
-        title=f"{IC_MAIN} SERVER CLONER PANEL {IC_MAIN}",
+        title=f"SERVER CLONER PANEL",
         description=cfg.get("panel_text", DEFAULT_PANEL_TEXT),
         color=0x2B2D31,
     )
@@ -1174,7 +1173,7 @@ async def cmd_config(interaction: discord.Interaction):
     admins_tx = ", ".join(f"<@{a}>" for a in cfg.get("admin_ids", [BOT_CREATOR_ID]))
     maint_tx = f"{IC_ON} ปิด" if not cfg.get("maintenance") else f"{IC_OFF} เปิด"
     emb = discord.Embed(
-        title=f"{IC_MAIN} ตั้งค่าระบบก๊อปเซิร์ฟเวอร์ {IC_MAIN}",
+        title=f"ตั้งค่าระบบก๊อปเซิร์ฟเวอร์",
         description=(
             f"{owner_note}"
             f"{IC_MAIN} แอดมินบอท: {admins_tx}\n"
