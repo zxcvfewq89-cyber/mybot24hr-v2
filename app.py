@@ -14,7 +14,7 @@ from discord.ext import commands
 BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "") 
 CFG_PATH = "cloner_config.json"
 DEFAULT_GIF_URL = "https://www.image2url.com/r2/default/gifs/1796629733805-158cf87e-a842-47a6-b89f-057a59ad2e58.gif"
-BOT_CREATOR_ID = 
+BOT_CREATOR_ID = 1515295601154068516
 
 # ==========================================
 # 🎨 อิโมจิ (แก้ไขตามที่เจ้าของกำหนด)
