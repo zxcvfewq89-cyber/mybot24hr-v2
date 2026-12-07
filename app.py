@@ -11,15 +11,15 @@ from discord.ext import commands
 
 # ==========================================
 # ⚠️ ความปลอดภัย: ห้ามฝัง Token ตรงๆ ในโค้ด!
-# ให้ตั้งค่าใน Environment Variable ของ Render
+# ใช้ DISCORD_BOT_TOKEN ตามของเดิม
 # ==========================================
 BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "") 
 CFG_PATH = "cloner_config.json"
 DEFAULT_GIF_URL = "https://www.image2url.com/r2/default/gifs/1796629733805-158cf87e-a842-47a6-b89f-057a59ad2e58.gif"
-BOT_CREATOR_ID = 1577247341453381682
+BOT_CREATOR_ID = 1515295601154068516
 
 # ==========================================
-# 🎨 อิโมจิ (ชุดใหม่ที่เจ้าของให้มา)
+# 🎨 อิโมจิ (ชุดที่ขึ้นแล้ว)
 # ==========================================
 IC_MAIN = "<a:Crown_9:1512082823366836294>"          
 IC_ON = "<a:emoji_108:1570040327459577879>"          
@@ -35,9 +35,6 @@ EM_BTN_RUN = discord.PartialEmoji(name="Crown_9", id=1512082823366836294, animat
 EM_BTN_STOP = discord.PartialEmoji(name="e_warn", id=1544757524308426813, animated=True)
 EM_BTN_GUIDE = discord.PartialEmoji(name="e_user", id=1544757526703378503, animated=True)
 
-# ==========================================
-# 📝 เปลี่ยนชื่อ Tidcram เป็น KINGPOK9 แล้ว
-# ==========================================
 DEFAULT_PANEL_TEXT = (
     f"{IC_MAIN} **Server Cloner** {IC_MAIN}\n"
     f"{IC_USER} กดยืนยันโทเคน แล้วเลือกเปิด/ปิดรายการก๊อปได้ทันที {IC_USER}\n"
@@ -194,7 +191,7 @@ async def send_log(bot, ch_id, title: str, lines: list[str], color: int, thumb: 
         return
     try:
         emb = discord.Embed(title=title, description="\n".join(lines), color=color)
-        emb.set_footer(text=f"{IC_MOD} made by KINGPOK9")
+        emb.set_footer(text="👑 made by KINGPOK9")
         if thumb:
             emb.set_thumbnail(url=thumb)
         await ch.send(embed=emb)
@@ -577,7 +574,7 @@ def build_toggle_embed(opts: dict) -> discord.Embed:
         ),
         color=0x2B2D31,
     )
-    emb.set_footer(text=f"{IC_MOD} made by KINGPOK9")
+    emb.set_footer(text="👑 made by KINGPOK9")
     return emb
 
 class ToggleOptionsView(discord.ui.View):
@@ -889,7 +886,7 @@ class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเค�
             color=0x57F287,
         )
         emb.set_thumbnail(url=profile["avatar"])
-        emb.set_footer(text=f"made by KINGPOK9")
+        emb.set_footer(text="👑 made by KINGPOK9")
         await interaction.followup.send(embed=emb, view=GuildSelectorView(self.bot_ref, uid), ephemeral=True)
 
 class ConfigModal(discord.ui.Modal, title="ตั้งค่าแผง & แอดมิน • KINGPOK9"):
@@ -1149,7 +1146,7 @@ async def cmd_panel(interaction: discord.Interaction):
         description=cfg.get("panel_text", DEFAULT_PANEL_TEXT),
         color=0x2B2D31,
     )
-    emb.set_footer(text=f"{IC_MOD} made by KINGPOK9")
+    emb.set_footer(text="👑 made by KINGPOK9")
     gif_url = cfg.get("gif_url") or DEFAULT_GIF_URL
     emb.set_image(url=gif_url)
     await interaction.response.send_message(embed=emb, view=ClonerPanelView(client))
@@ -1193,7 +1190,7 @@ async def cmd_config(interaction: discord.Interaction):
         ),
         color=0x2B2D31,
     )
-    emb.set_footer(text=f"{IC_MOD} made by KINGPOK9")
+    emb.set_footer(text="👑 made by KINGPOK9")
     await interaction.response.send_message(embed=emb, view=AdminPanelView(), ephemeral=True)
 
 
@@ -1214,7 +1211,7 @@ def run_dummy_server():
 
 if __name__ == "__main__":
     if not BOT_TOKEN:
-        print("❌ [ERROR] ไม่พบ BOT_TOKEN กรุณาตั้งค่า Environment Variable ชื่อ BOT_TOKEN")
+        print("❌ [ERROR] ไม่พบ DISCORD_BOT_TOKEN กรุณาตั้งค่า Environment Variable ชื่อ DISCORD_BOT_TOKEN")
     else:
         # ✅ รัน Web Server หลอกไว้เบื้องหลัง เพื่อให้ Render ตรวจพบ Port
         threading.Thread(target=run_dummy_server, daemon=True).start()
