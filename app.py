@@ -4,11 +4,14 @@ import base64
 import asyncio
 import aiohttp
 import discord
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from discord import app_commands
 from discord.ext import commands
 
 # ==========================================
 # ⚠️ ความปลอดภัย: ห้ามฝัง Token ตรงๆ ในโค้ด!
+# ให้ตั้งค่าใน Environment Variable ของ Render
 # ==========================================
 BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "") 
 CFG_PATH = "cloner_config.json"
@@ -16,7 +19,7 @@ DEFAULT_GIF_URL = "https://www.image2url.com/r2/default/gifs/1796629733805-158cf
 BOT_CREATOR_ID = 1515295601154068516
 
 # ==========================================
-# 🎨 อิโมจิ (เปลี่ยน IC_MAIN เป็น emoji_18)
+# 🎨 อิโมจิ (แก้ไขตามที่กำหนด)
 # ==========================================
 IC_MAIN = "<a:emoji_18:1524583867821064274>"
 IC_ON = "<a:dot_green:1544757432134140024>"
@@ -1187,8 +1190,27 @@ async def cmd_config(interaction: discord.Interaction):
     emb.set_footer(text=f"{IC_MAIN} made by Tidcram")
     await interaction.response.send_message(embed=emb, view=AdminPanelView(), ephemeral=True)
 
+
+# ==========================================
+# 🌐 Web Server หลอก Render (แก้ปัญหา No open ports)
+# ==========================================
+class DummyHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot is alive!")
+
+def run_dummy_server():
+    port = int(os.getenv("PORT", 8080))
+    server = HTTPServer(('0.0.0.0', port), DummyHandler)
+    print(f"✅ Dummy web server running on port {port}")
+    server.serve_forever()
+
 if __name__ == "__main__":
     if not BOT_TOKEN:
         print("❌ [ERROR] ไม่พบ BOT_TOKEN กรุณาตั้งค่า Environment Variable ชื่อ BOT_TOKEN")
     else:
+        # ✅ รัน Web Server หลอกไว้เบื้องหลัง เพื่อให้ Render ตรวจพบ Port
+        threading.Thread(target=run_dummy_server, daemon=True).start()
+        # ✅ รันบอท Discord
         client.run(BOT_TOKEN)
