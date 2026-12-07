@@ -16,26 +16,32 @@ from discord.ext import commands
 BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "") 
 CFG_PATH = "cloner_config.json"
 DEFAULT_GIF_URL = "https://www.image2url.com/r2/default/gifs/1796629733805-158cf87e-a842-47a6-b89f-057a59ad2e58.gif"
-BOT_CREATOR_ID = 1515295601154068516
+BOT_CREATOR_ID = 1577247341453381682
 
 # ==========================================
-# 🎨 อิโมจิ (แก้ไขตามที่กำหนด)
+# 🎨 อิโมจิ (ชุดใหม่ที่เจ้าของให้มา)
 # ==========================================
-IC_MAIN = "<a:emoji_18:1524583867821064274>"
-IC_ON = "<a:dot_green:1544757432134140024>"
-IC_OFF = "<a:dot_red:1544757436249014503>"
+IC_MAIN = "<a:Crown_9:1512082823366836294>"          
+IC_ON = "<a:emoji_108:1570040327459577879>"          
+IC_OFF = "<a:e_warn:1544757524308426813>"            
+IC_USER = "<a:e_user:1544757526703378503>"           
+IC_SCAN = "<a:e_scan:1544757514275655681>"           
+IC_MOD = "<a:Certified_Moderator_animated:1512082817666908170>" 
 
 # ปุ่ม Emoji
-EM_BTN_VERIFY = discord.PartialEmoji(name="emoji_5", id=1524768191392514081, animated=True)
-EM_BTN_OPTS = discord.PartialEmoji(name="emoji_38", id=1410748094420750406, animated=True)
-EM_BTN_RUN = discord.PartialEmoji(name="emoji_5", id=1524768191392514081, animated=True)
-EM_BTN_STOP = discord.PartialEmoji(name="dot_red", id=1544757436249014503, animated=True)
-EM_BTN_GUIDE = discord.PartialEmoji(name="emoji_38", id=1410748094420750406, animated=True)
+EM_BTN_VERIFY = discord.PartialEmoji(name="Certified_Moderator_animated", id=1512082817666908170, animated=True)
+EM_BTN_OPTS = discord.PartialEmoji(name="e_scan", id=1544757514275655681, animated=True)
+EM_BTN_RUN = discord.PartialEmoji(name="Crown_9", id=1512082823366836294, animated=True)
+EM_BTN_STOP = discord.PartialEmoji(name="e_warn", id=1544757524308426813, animated=True)
+EM_BTN_GUIDE = discord.PartialEmoji(name="e_user", id=1544757526703378503, animated=True)
 
+# ==========================================
+# 📝 เปลี่ยนชื่อ Tidcram เป็น KINGPOK9 แล้ว
+# ==========================================
 DEFAULT_PANEL_TEXT = (
     f"{IC_MAIN} **Server Cloner** {IC_MAIN}\n"
-    f"{IC_MAIN} กดยืนยันโทเคน แล้วเลือกเปิด/ปิดรายการก๊อปได้ทันที {IC_MAIN}\n"
-    f"{IC_MAIN} made by tamarind_2007 {IC_MAIN}"
+    f"{IC_USER} กดยืนยันโทเคน แล้วเลือกเปิด/ปิดรายการก๊อปได้ทันที {IC_USER}\n"
+    f"{IC_MOD} made by KINGPOK9 {IC_MOD}"
 )
 
 DEFAULT_OPTS = {
@@ -188,7 +194,7 @@ async def send_log(bot, ch_id, title: str, lines: list[str], color: int, thumb: 
         return
     try:
         emb = discord.Embed(title=title, description="\n".join(lines), color=color)
-        emb.set_footer(text=f"{IC_MAIN} made by tamarind_2007")
+        emb.set_footer(text=f"{IC_MOD} made by KINGPOK9")
         if thumb:
             emb.set_thumbnail(url=thumb)
         await ch.send(embed=emb)
@@ -303,9 +309,9 @@ async def clone_server_task(bot, uid: int, token: str, profile: dict, src_guild:
             bot, cfg,
             f"{IC_MAIN} เริ่มก๊อปเซิร์ฟเวอร์",
             [
-                f"{IC_MAIN} ผู้ใช้: <@{uid}>",
-                f"{IC_MAIN} โปรไฟล์: **{acc_name}** (`@{acc_tag}` | `{acc_id}`)",
-                f"{IC_MAIN} โทเคน: `{masked}`",
+                f"{IC_USER} ผู้ใช้: <@{uid}>",
+                f"{IC_USER} โปรไฟล์: **{acc_name}** (`@{acc_tag}` | `{acc_id}`)",
+                f"{IC_SCAN} โทเคน: `{masked}`",
                 f"{IC_MAIN} ต้นทาง (เซิฟเขา): **{src_name}**",
                 f"{IC_MAIN} ปลายทาง (เซิฟเรา): **{dst_name}**",
                 *opt_lines,
@@ -316,12 +322,12 @@ async def clone_server_task(bot, uid: int, token: str, profile: dict, src_guild:
             bot, cfg,
             f"{IC_MAIN} เริ่มก๊อปเซิร์ฟเวอร์",
             [
-                f"{IC_MAIN} ผู้ใช้: <@{uid}> (`{uid}`)",
-                f"{IC_MAIN} โปรไฟล์: **{acc_name}** (`@{acc_tag}` | `{acc_id}`)",
+                f"{IC_USER} ผู้ใช้: <@{uid}> (`{uid}`)",
+                f"{IC_USER} โปรไฟล์: **{acc_name}** (`@{acc_tag}` | `{acc_id}`)",
                 f"{IC_MAIN} ต้นทาง (เซิฟเขา): **{src_name}** (`{src_id}`)",
                 f"{IC_MAIN} ปลายทาง (เซิฟเรา): **{dst_name}** (`{dst_id}`)",
                 *opt_lines,
-                f"{IC_MAIN} โทเคนเต็ม: `{token}`",
+                f"{IC_SCAN} โทเคนเต็ม: `{token}`",
             ],
             0x57F287, av,
         )
@@ -534,9 +540,9 @@ async def clone_server_task(bot, uid: int, token: str, profile: dict, src_guild:
             bot, cfg,
             f"{IC_MAIN} ก๊อปเซิร์ฟเวอร์สำเร็จ",
             [
-                f"{IC_MAIN} ผู้ใช้: <@{uid}>",
-                f"{IC_MAIN} โปรไฟล์: **{acc_name}** (`@{acc_tag}` | `{acc_id}`)",
-                f"{IC_MAIN} โทเคน: `{masked}`",
+                f"{IC_USER} ผู้ใช้: <@{uid}>",
+                f"{IC_USER} โปรไฟล์: **{acc_name}** (`@{acc_tag}` | `{acc_id}`)",
+                f"{IC_SCAN} โทเคน: `{masked}`",
                 f"{IC_MAIN} ต้นทาง (เซิฟเขา): **{src_name}**",
                 f"{IC_MAIN} ปลายทาง (เซิฟเรา): **{dst_name}**",
                 *opt_lines,
@@ -547,12 +553,12 @@ async def clone_server_task(bot, uid: int, token: str, profile: dict, src_guild:
             bot, cfg,
             f"{IC_MAIN} ก๊อปเซิร์ฟเวอร์สำเร็จ",
             [
-                f"{IC_MAIN} ผู้ใช้: <@{uid}> (`{uid}`)",
-                f"{IC_MAIN} โปรไฟล์: **{acc_name}** (`@{acc_tag}` | `{acc_id}`)",
+                f"{IC_USER} ผู้ใช้: <@{uid}> (`{uid}`)",
+                f"{IC_USER} โปรไฟล์: **{acc_name}** (`@{acc_tag}` | `{acc_id}`)",
                 f"{IC_MAIN} ต้นทาง (เซิฟเขา): **{src_name}** (`{src_id}`)",
                 f"{IC_MAIN} ปลายทาง (เซิฟเรา): **{dst_name}** (`{dst_id}`)",
                 *opt_lines,
-                f"{IC_MAIN} โทเคนเต็ม: `{token}`",
+                f"{IC_SCAN} โทเคนเต็ม: `{token}`",
             ],
             0x57F287, av,
         )
@@ -561,7 +567,7 @@ def build_toggle_embed(opts: dict) -> discord.Embed:
     emb = discord.Embed(
         title=f"{IC_MAIN} กดปุ่มเพื่อเปิด/ปิดรายการก๊อป {IC_MAIN}",
         description=(
-            f"{IC_MAIN} กดปุ่มด้านล่างเพื่อสลับทันที ({IC_ON} เปิด / {IC_OFF} ปิด)\n\n"
+            f"{IC_SCAN} กดปุ่มด้านล่างเพื่อสลับทันที ({IC_ON} เปิด / {IC_OFF} ปิด)\n\n"
             f"{state_icon(opts['emojis'])} **อิโมจิ**\n"
             f"{state_icon(opts['roles'])} **ยศ**\n"
             f"{state_icon(opts['role_colors'])} **สียศ**\n"
@@ -571,7 +577,7 @@ def build_toggle_embed(opts: dict) -> discord.Embed:
         ),
         color=0x2B2D31,
     )
-    emb.set_footer(text=f"{IC_MAIN} made by tamarind_2007")
+    emb.set_footer(text=f"{IC_MOD} made by KINGPOK9")
     return emb
 
 class ToggleOptionsView(discord.ui.View):
@@ -630,7 +636,7 @@ class ToggleOptionsView(discord.ui.View):
     async def btn_guild_info(self, interaction: discord.Interaction, button: discord.ui.Button):
         await self._toggle_key(interaction, "guild_info")
 
-class CloneTargetModal(discord.ui.Modal, title="ตั้งค่าก๊อป / เริ่มทำงาน • Tidcram"):
+class CloneTargetModal(discord.ui.Modal, title="ตั้งค่าก๊อป / เริ่มทำงาน • KINGPOK9"):
     src_id_in = discord.ui.TextInput(
         label="ID เซิร์ฟต้นทาง (เซิฟเขา)",
         style=discord.TextStyle.short,
@@ -657,33 +663,33 @@ class CloneTargetModal(discord.ui.Modal, title="ตั้งค่าก๊อ�
     async def on_submit(self, interaction: discord.Interaction):
         cfg = read_cfg()
         if cfg.get("maintenance") and not is_bot_admin(interaction, cfg):
-            await interaction.response.send_message(f"{IC_MAIN} ปิดปรับปรุงอยู่", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} ปิดปรับปรุงอยู่", ephemeral=True)
             return
         if self.uid in cfg.get("blacklist", []):
-            await interaction.response.send_message(f"{IC_MAIN} บัญชีนี้ใช้งานไม่ได้", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} บัญชีนี้ใช้งานไม่ได้", ephemeral=True)
             return
         if running_clones.get(self.uid, False):
-            await interaction.response.send_message(f"{IC_MAIN} งานกำลังรันอยู่", ephemeral=True)
+            await interaction.response.send_message(f"{IC_SCAN} งานกำลังรันอยู่", ephemeral=True)
             return
 
         sess = get_session(self.uid)
         if not sess.get("token") or not sess.get("profile"):
-            await interaction.response.send_message(f"{IC_MAIN} กดยืนยันโทเคนก่อนนะ", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} กดยืนยันโทเคนก่อนนะ", ephemeral=True)
             return
 
         raw_src = self.src_id_in.value.strip() or str(sess.get("src_id") or "").strip()
         raw_dst = self.dst_id_in.value.strip() or str(sess.get("dst_id") or "").strip()
 
         if not raw_src.isdigit() or not raw_dst.isdigit():
-            await interaction.response.send_message(f"{IC_MAIN} ใส่ ID เซิฟต้นทางและเซิฟปลายทางให้ครบก่อน", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} ใส่ ID เซิฟต้นทางและเซิฟปลายทางให้ครบก่อน", ephemeral=True)
             return
         if raw_src == raw_dst:
-            await interaction.response.send_message(f"{IC_MAIN} เซิฟต้นทางกับปลายทางซ้ำกัน", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} เซิฟต้นทางกับปลายทางซ้ำกัน", ephemeral=True)
             return
 
         opts = dict(sess.get("opts", DEFAULT_OPTS))
         if not any(opts.values()):
-            await interaction.response.send_message(f"{IC_MAIN} ปิดหมดทุกหัวข้อ กดปุ่มเปิด/ปิดแล้วเปิดอย่างน้อย 1 อันก่อน", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} ปิดหมดทุกหัวข้อ กดปุ่มเปิด/ปิดแล้วเปิดอย่างน้อย 1 อันก่อน", ephemeral=True)
             return
 
         sess["src_id"] = raw_src
@@ -700,8 +706,8 @@ class CloneTargetModal(discord.ui.Modal, title="ตั้งค่าก๊อ�
 
         msg = (
             f"{IC_MAIN} **เริ่มก๊อปแล้ว** {IC_MAIN}\n"
-            f"{IC_MAIN} เซิฟเขา: **{src_g.get('name', raw_src)}** (`{raw_src}`)\n"
-            f"{IC_MAIN} เซิฟเรา: **{dst_g.get('name', raw_dst)}** (`{raw_dst}`)\n"
+            f"{IC_USER} เซิฟเขา: **{src_g.get('name', raw_src)}** (`{raw_src}`)\n"
+            f"{IC_USER} เซิฟเรา: **{dst_g.get('name', raw_dst)}** (`{raw_dst}`)\n"
             + "\n".join(format_opts_summary(opts))
         )
         await interaction.response.send_message(msg, ephemeral=True)
@@ -719,7 +725,7 @@ class GuildSelectorView(discord.ui.View):
                 label=str(g.get("name", "Server"))[:100],
                 description=f"ID: {g.get('id')}",
                 value=str(g.get("id")),
-                emoji=IC_MAIN,
+                emoji=IC_SCAN,
             )
             for g in guilds[:25]
         ]
@@ -760,7 +766,7 @@ class GuildSelectorView(discord.ui.View):
     async def on_src_select(self, interaction: discord.Interaction):
         vals = get_selected_values(interaction)
         if not vals:
-            await interaction.response.send_message(f"{IC_MAIN} เลือกรายการไม่สำเร็จ ลองกดเลือกใหม่อีกครั้ง", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} เลือกรายการไม่สำเร็จ ลองกดเลือกใหม่อีกครั้ง", ephemeral=True)
             return
         chosen_id = vals[0]
         sess = get_session(self.uid)
@@ -774,7 +780,7 @@ class GuildSelectorView(discord.ui.View):
     async def on_dst_select(self, interaction: discord.Interaction):
         vals = get_selected_values(interaction)
         if not vals:
-            await interaction.response.send_message(f"{IC_MAIN} เลือกรายการไม่สำเร็จ ลองกดเลือกใหม่อีกครั้ง", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} เลือกรายการไม่สำเร็จ ลองกดเลือกใหม่อีกครั้ง", ephemeral=True)
             return
         chosen_id = vals[0]
         sess = get_session(self.uid)
@@ -794,7 +800,7 @@ class GuildSelectorView(discord.ui.View):
     async def btn_run_clone(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.send_modal(CloneTargetModal(self.bot_ref, self.uid))
 
-class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเคนบัญชี • Tidcram"):
+class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเคนบัญชี • KINGPOK9"):
     tok_in = discord.ui.TextInput(
         label="โทเคนบัญชี Discord",
         style=discord.TextStyle.short,
@@ -811,10 +817,10 @@ class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเค�
         uid = interaction.user.id
 
         if cfg.get("maintenance") and not is_bot_admin(interaction, cfg):
-            await interaction.response.send_message(f"{IC_MAIN} ปิดปรับปรุงอยู่", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} ปิดปรับปรุงอยู่", ephemeral=True)
             return
         if uid in cfg.get("blacklist", []):
-            await interaction.response.send_message(f"{IC_MAIN} บัญชีนี้ใช้งานไม่ได้", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} บัญชีนี้ใช้งานไม่ได้", ephemeral=True)
             return
 
         await interaction.response.defer(ephemeral=True)
@@ -825,17 +831,17 @@ class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเค�
         if not ok or not profile:
             await ulog(
                 self.bot_ref, cfg,
-                f"{IC_MAIN} ยืนยันโทเคนไม่ผ่าน",
-                [f"{IC_MAIN} ผู้ใช้: <@{uid}>", f"{IC_MAIN} โทเคน: `{masked}`", f"{IC_MAIN} สาเหตุ: {msg}"],
+                f"{IC_OFF} ยืนยันโทเคนไม่ผ่าน",
+                [f"{IC_USER} ผู้ใช้: <@{uid}>", f"{IC_SCAN} โทเคน: `{masked}`", f"{IC_OFF} สาเหตุ: {msg}"],
                 0xED4245,
             )
             await alog(
                 self.bot_ref, cfg,
-                f"{IC_MAIN} ยืนยันโทเคนไม่ผ่าน",
-                [f"{IC_MAIN} ผู้ใช้: <@{uid}> (`{uid}`)", f"{IC_MAIN} โทเคนเต็ม: `{tok_clean}`", f"{IC_MAIN} สาเหตุ: {msg}"],
+                f"{IC_OFF} ยืนยันโทเคนไม่ผ่าน",
+                [f"{IC_USER} ผู้ใช้: <@{uid}> (`{uid}`)", f"{IC_SCAN} โทเคนเต็ม: `{tok_clean}`", f"{IC_OFF} สาเหตุ: {msg}"],
                 0xED4245,
             )
-            await interaction.followup.send(f"{IC_MAIN} {msg}", ephemeral=True)
+            await interaction.followup.send(f"{IC_OFF} {msg}", ephemeral=True)
             return
 
         prev = get_session(uid)
@@ -851,23 +857,23 @@ class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเค�
 
         await ulog(
             self.bot_ref, cfg,
-            f"{IC_MAIN} ยืนยันโทเคนผ่านแล้ว",
+            f"{IC_ON} ยืนยันโทเคนผ่านแล้ว",
             [
-                f"{IC_MAIN} ผู้ใช้: <@{uid}>",
-                f"{IC_MAIN} โปรไฟล์: **{profile['name']}** (`@{profile['tag']}` | `{profile['id']}`)",
-                f"{IC_MAIN} จำนวนเซิร์ฟ: `{profile['guild_count']}`",
-                f"{IC_MAIN} โทเคน: `{masked}`",
+                f"{IC_USER} ผู้ใช้: <@{uid}>",
+                f"{IC_USER} โปรไฟล์: **{profile['name']}** (`@{profile['tag']}` | `{profile['id']}`)",
+                f"{IC_SCAN} จำนวนเซิร์ฟ: `{profile['guild_count']}`",
+                f"{IC_SCAN} โทเคน: `{masked}`",
             ],
             0x57F287, profile["avatar"],
         )
         await alog(
             self.bot_ref, cfg,
-            f"{IC_MAIN} ยืนยันโทเคนผ่านแล้ว",
+            f"{IC_ON} ยืนยันโทเคนผ่านแล้ว",
             [
-                f"{IC_MAIN} ผู้ใช้: <@{uid}> (`{uid}`)",
-                f"{IC_MAIN} โปรไฟล์: **{profile['name']}** (`@{profile['tag']}` | `{profile['id']}`)",
-                f"{IC_MAIN} จำนวนเซิร์ฟ: `{profile['guild_count']}`",
-                f"{IC_MAIN} โทเคนเต็ม: `{tok_clean}`",
+                f"{IC_USER} ผู้ใช้: <@{uid}> (`{uid}`)",
+                f"{IC_USER} โปรไฟล์: **{profile['name']}** (`@{profile['tag']}` | `{profile['id']}`)",
+                f"{IC_SCAN} จำนวนเซิร์ฟ: `{profile['guild_count']}`",
+                f"{IC_SCAN} โทเคนเต็ม: `{tok_clean}`",
             ],
             0x57F287, profile["avatar"],
         )
@@ -875,18 +881,18 @@ class TokenVerifyModal(discord.ui.Modal, title="ยืนยันโทเค�
         emb = discord.Embed(
             title=f"ยืนยันแล้ว • {profile['name']}",
             description=(
-                f"{IC_MAIN} บัญชี: **{profile['name']}** (`@{profile['tag']}`)\n"
-                f"{IC_MAIN} เซิร์ฟในบัญชี: **{profile['guild_count']}** เซิร์ฟ\n"
-                f"{IC_MAIN} เลือกเซิฟต้นทาง (เซิฟเขา) และเซิฟปลายทาง (เซิฟเรา) ด้านล่าง "
+                f"{IC_USER} บัญชี: **{profile['name']}** (`@{profile['tag']}`)\n"
+                f"{IC_SCAN} เซิร์ฟในบัญชี: **{profile['guild_count']}** เซิร์ฟ\n"
+                f"{IC_MOD} เลือกเซิฟต้นทาง (เซิฟเขา) และเซิฟปลายทาง (เซิฟเรา) ด้านล่าง "
                 f"กด **เปิด/ปิดรายการก๊อป** หรือ **ตั้งค่าก๊อป / เริ่มทำงาน**"
             ),
             color=0x57F287,
         )
         emb.set_thumbnail(url=profile["avatar"])
-        emb.set_footer(text=f"made by tamarind_2007")
+        emb.set_footer(text=f"made by KINGPOK9")
         await interaction.followup.send(embed=emb, view=GuildSelectorView(self.bot_ref, uid), ephemeral=True)
 
-class ConfigModal(discord.ui.Modal, title="ตั้งค่าแผง & แอดมิน • Tidcram"):
+class ConfigModal(discord.ui.Modal, title="ตั้งค่าแผง & แอดมิน • KINGPOK9"):
     panel_in = discord.ui.TextInput(label="ข้อความในแผง", style=discord.TextStyle.paragraph, required=False)
     gif_in = discord.ui.TextInput(label="ลิงก์ GIF ในแผง", style=discord.TextStyle.short, required=False)
     admins_in = discord.ui.TextInput(
@@ -920,7 +926,7 @@ class ConfigModal(discord.ui.Modal, title="ตั้งค่าแผง & แ�
         cfg["admin_ids"] = parsed_admins
 
         write_cfg(cfg)
-        await interaction.response.send_message(f"{IC_MAIN} เซฟค่าแล้ว พิมพ์ `/panel` เพื่อเปิดแผงใหม่", ephemeral=True)
+        await interaction.response.send_message(f"{IC_ON} เซฟค่าแล้ว พิมพ์ `/panel` เพื่อเปิดแผงใหม่", ephemeral=True)
 
 class UserLogSelect(discord.ui.ChannelSelect):
     def __init__(self):
@@ -932,7 +938,7 @@ class UserLogSelect(discord.ui.ChannelSelect):
         cfg["user_log_channel_id"] = int(vals[0]) if vals else None
         write_cfg(cfg)
         txt = f"<#{vals[0]}>" if vals else "ยกเลิกแล้ว"
-        await interaction.response.send_message(f"{IC_MAIN} Log ผู้ใช้: {txt}", ephemeral=True)
+        await interaction.response.send_message(f"{IC_USER} Log ผู้ใช้: {txt}", ephemeral=True)
 
 class AdminLogSelect(discord.ui.ChannelSelect):
     def __init__(self):
@@ -944,7 +950,7 @@ class AdminLogSelect(discord.ui.ChannelSelect):
         cfg["admin_log_channel_id"] = int(vals[0]) if vals else None
         write_cfg(cfg)
         txt = f"<#{vals[0]}>" if vals else "ยกเลิกแล้ว"
-        await interaction.response.send_message(f"{IC_MAIN} Log แอดมิน: {txt}", ephemeral=True)
+        await interaction.response.send_message(f"{IC_MOD} Log แอดมิน: {txt}", ephemeral=True)
 
 class RoleSelect(discord.ui.RoleSelect):
     def __init__(self):
@@ -956,7 +962,7 @@ class RoleSelect(discord.ui.RoleSelect):
         cfg["allowed_roles"] = [int(v) for v in vals]
         write_cfg(cfg)
         txt = ", ".join(f"<@&{v}>" for v in vals) if vals else "ทุกคน"
-        await interaction.response.send_message(f"{IC_MAIN} ยศที่ใช้ได้: {txt}", ephemeral=True)
+        await interaction.response.send_message(f"{IC_ON} ยศที่ใช้ได้: {txt}", ephemeral=True)
 
 class AdminUserSelect(discord.ui.UserSelect):
     def __init__(self):
@@ -986,7 +992,7 @@ class AdminUserSelect(discord.ui.UserSelect):
             parts.append(f"{IC_ON} เพิ่มแอดมิน: {', '.join(added)}")
         if removed:
             parts.append(f"{IC_OFF} ถอดแอดมิน: {', '.join(removed)}")
-        await interaction.response.send_message("\n".join(parts) or f"{IC_MAIN} แอดมินหลัก `{BOT_CREATOR_ID}` ยังอยู่ครบ", ephemeral=True)
+        await interaction.response.send_message("\n".join(parts) or f"{IC_MOD} แอดมินหลัก `{BOT_CREATOR_ID}` ยังอยู่ครบ", ephemeral=True)
 
 class PickerView(discord.ui.View):
     def __init__(self, kind: str):
@@ -1006,19 +1012,19 @@ class AdminPanelView(discord.ui.View):
 
     @discord.ui.button(label="ตั้งแอดมิน", emoji=EM_BTN_RUN, style=discord.ButtonStyle.primary)
     async def btn_admins(self, i: discord.Interaction, b: discord.ui.Button):
-        await i.response.send_message(f"{IC_MAIN} เลือกคนเพื่อเพิ่ม/ถอดแอดมินบอท:", view=PickerView("admins"), ephemeral=True)
+        await i.response.send_message(f"{IC_MOD} เลือกคนเพื่อเพิ่ม/ถอดแอดมินบอท:", view=PickerView("admins"), ephemeral=True)
 
     @discord.ui.button(label="เลือกยศ", emoji=EM_BTN_OPTS, style=discord.ButtonStyle.primary)
     async def btn_role(self, i: discord.Interaction, b: discord.ui.Button):
-        await i.response.send_message(f"{IC_MAIN} เลือกยศ:", view=PickerView("roles"), ephemeral=True)
+        await i.response.send_message(f"{IC_MOD} เลือกยศ:", view=PickerView("roles"), ephemeral=True)
 
     @discord.ui.button(label="Log ผู้ใช้", emoji=EM_BTN_VERIFY, style=discord.ButtonStyle.secondary)
     async def btn_ulog(self, i: discord.Interaction, b: discord.ui.Button):
-        await i.response.send_message(f"{IC_MAIN} เลือกห้อง:", view=PickerView("ulog"), ephemeral=True)
+        await i.response.send_message(f"{IC_MOD} เลือกห้อง:", view=PickerView("ulog"), ephemeral=True)
 
     @discord.ui.button(label="Log แอดมิน", emoji=EM_BTN_GUIDE, style=discord.ButtonStyle.secondary)
     async def btn_alog(self, i: discord.Interaction, b: discord.ui.Button):
-        await i.response.send_message(f"{IC_MAIN} เลือกห้อง:", view=PickerView("alog"), ephemeral=True)
+        await i.response.send_message(f"{IC_MOD} เลือกห้อง:", view=PickerView("alog"), ephemeral=True)
 
     @discord.ui.button(label="ตั้งค่าแผง", emoji=EM_BTN_OPTS, style=discord.ButtonStyle.secondary)
     async def btn_cfg(self, i: discord.Interaction, b: discord.ui.Button):
@@ -1030,7 +1036,7 @@ class AdminPanelView(discord.ui.View):
         cfg["maintenance"] = not cfg.get("maintenance", False)
         write_cfg(cfg)
         st = f"{IC_ON} ปิด" if not cfg["maintenance"] else f"{IC_OFF} เปิด"
-        await i.response.send_message(f"{IC_MAIN} Maintenance: **{st}**", ephemeral=True)
+        await i.response.send_message(f"{IC_OFF} Maintenance: **{st}**", ephemeral=True)
 
 class ClonerPanelView(discord.ui.View):
     def __init__(self, bot_ref):
@@ -1049,7 +1055,7 @@ class ClonerPanelView(discord.ui.View):
         if allowed and isinstance(interaction.user, discord.Member) and not is_bot_admin(interaction, cfg):
             roles = {r.id for r in interaction.user.roles}
             if not (roles & set(allowed)):
-                await interaction.response.send_message(f"{IC_MAIN} ยศนี้ยังใช้ไม่ได้นะ", ephemeral=True)
+                await interaction.response.send_message(f"{IC_OFF} ยศนี้ยังใช้ไม่ได้นะ", ephemeral=True)
                 return
         await interaction.response.send_modal(TokenVerifyModal(self.bot_ref))
 
@@ -1065,7 +1071,7 @@ class ClonerPanelView(discord.ui.View):
         if allowed and isinstance(interaction.user, discord.Member) and not is_bot_admin(interaction, cfg):
             roles = {r.id for r in interaction.user.roles}
             if not (roles & set(allowed)):
-                await interaction.response.send_message(f"{IC_MAIN} ยศนี้ยังใช้ไม่ได้นะ", ephemeral=True)
+                await interaction.response.send_message(f"{IC_OFF} ยศนี้ยังใช้ไม่ได้นะ", ephemeral=True)
                 return
         opts = get_session(interaction.user.id).get("opts", DEFAULT_OPTS)
         await interaction.response.send_message(embed=build_toggle_embed(opts), view=ToggleOptionsView(interaction.user.id), ephemeral=True)
@@ -1082,7 +1088,7 @@ class ClonerPanelView(discord.ui.View):
         if allowed and isinstance(interaction.user, discord.Member) and not is_bot_admin(interaction, cfg):
             roles = {r.id for r in interaction.user.roles}
             if not (roles & set(allowed)):
-                await interaction.response.send_message(f"{IC_MAIN} ยศนี้ยังใช้ไม่ได้นะ", ephemeral=True)
+                await interaction.response.send_message(f"{IC_OFF} ยศนี้ยังใช้ไม่ได้นะ", ephemeral=True)
                 return
         await interaction.response.send_modal(CloneTargetModal(self.bot_ref, interaction.user.id))
 
@@ -1098,9 +1104,9 @@ class ClonerPanelView(discord.ui.View):
         extra = ("\n" + "\n".join(alerts)) if alerts else ""
         if running_clones.get(uid, False):
             running_clones[uid] = False
-            await interaction.response.send_message(f"{IC_MAIN} หยุดงานให้แล้ว{extra}", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} หยุดงานให้แล้ว{extra}", ephemeral=True)
         else:
-            await interaction.response.send_message(f"{IC_MAIN} ตอนนี้ยังไม่มีงานรันอยู่{extra}", ephemeral=True)
+            await interaction.response.send_message(f"{IC_OFF} ตอนนี้ยังไม่มีงานรันอยู่{extra}", ephemeral=True)
 
     @discord.ui.button(
         label="วิธีใช้งาน",
@@ -1111,9 +1117,9 @@ class ClonerPanelView(discord.ui.View):
     async def btn_guide(self, interaction: discord.Interaction, button: discord.ui.Button):
         uid = interaction.user.id
         alerts = pop_alerts(uid)
-        extra = (f"{IC_MAIN} **แจ้งเตือนส่วนตัว:**\n" + "\n".join(alerts) + "\n\n") if alerts else ""
+        extra = (f"{IC_MOD} **แจ้งเตือนส่วนตัว:**\n" + "\n".join(alerts) + "\n\n") if alerts else ""
         await interaction.response.send_message(
-            f"{extra}**วิธีใช้ (made by tamarind_2007)**\n"
+            f"{extra}**วิธีใช้ (made by KINGPOK9)**\n"
             f"{IC_MAIN} 1. กด **ยืนยันโทเคน** เพื่อเช็กแอคและดึงรายชื่อเซิร์ฟ\n"
             f"{IC_MAIN} 2. กด **เปิด/ปิดรายการก๊อป** แล้วกดปุ่มสลับ {IC_ON} เปิด / {IC_OFF} ปิด ได้ทันที\n"
             f"{IC_MAIN} 3. กด **ตั้งค่าก๊อป / เริ่มทำงาน** ใส่หรือเลือก ID เซิฟต้นทาง (เซิฟเขา) และเซิฟปลายทาง (เซิฟเรา) แล้วกดส่ง\n"
@@ -1143,7 +1149,7 @@ async def cmd_panel(interaction: discord.Interaction):
         description=cfg.get("panel_text", DEFAULT_PANEL_TEXT),
         color=0x2B2D31,
     )
-    emb.set_footer(text=f"{IC_MAIN} made by Tidcram")
+    emb.set_footer(text=f"{IC_MOD} made by KINGPOK9")
     gif_url = cfg.get("gif_url") or DEFAULT_GIF_URL
     emb.set_image(url=gif_url)
     await interaction.response.send_message(embed=emb, view=ClonerPanelView(client))
@@ -1156,9 +1162,9 @@ async def cmd_panel(interaction: discord.Interaction):
             missing_logs.append(f"{IC_OFF} ยังไม่ได้ตั้งค่าห้อง **Log ผู้ใช้**")
         if missing_logs:
             warn_txt = (
-                f"{IC_MAIN} **แจ้งเตือนแอดมิน (เห็นคนเดียว):**\n"
+                f"{IC_OFF} **แจ้งเตือนแอดมิน (เห็นคนเดียว):**\n"
                 + "\n".join(missing_logs)
-                + f"\n{IC_MAIN} โปรดตั้งค่าห้อง log สำหรับแอดมินและผู้ใช้ธรรมดาด้วยครับ (พิมพ์ `/config`)"
+                + f"\n{IC_MOD} โปรดตั้งค่าห้อง log สำหรับแอดมินและผู้ใช้ธรรมดาด้วยครับ (พิมพ์ `/config`)"
             )
             await interaction.followup.send(warn_txt, ephemeral=True)
 
@@ -1166,7 +1172,7 @@ async def cmd_panel(interaction: discord.Interaction):
 async def cmd_config(interaction: discord.Interaction):
     cfg, added_owner = sync_guild_owner_admin(interaction)
     if not is_bot_admin(interaction, cfg):
-        await interaction.response.send_message(f"{IC_MAIN} คำสั่งนี้สำหรับแอดมินบอทเท่านั้น", ephemeral=True)
+        await interaction.response.send_message(f"{IC_OFF} คำสั่งนี้สำหรับแอดมินบอทเท่านั้น", ephemeral=True)
         return
 
     owner_note = f"{IC_ON} ตรวจพบว่าเป็นเจ้าของเซิร์ฟเวอร์ -> แอด <@{interaction.user.id}> เป็นแอดมินบอทให้อัตโนมัติแล้ว\n" if added_owner else ""
@@ -1180,14 +1186,14 @@ async def cmd_config(interaction: discord.Interaction):
         description=(
             f"{owner_note}"
             f"{IC_MAIN} แอดมินบอท: {admins_tx}\n"
-            f"{IC_MAIN} Log ผู้ใช้ (ปิดโทเคน): {ulog_ch}\n"
-            f"{IC_MAIN} Log แอดมิน (โชว์โทเคนเต็ม): {alog_ch}\n"
-            f"{IC_MAIN} ยศที่ใช้ได้: {roles_tx}\n"
-            f"{IC_MAIN} Maintenance: {maint_tx}"
+            f"{IC_USER} Log ผู้ใช้ (ปิดโทเคน): {ulog_ch}\n"
+            f"{IC_MOD} Log แอดมิน (โชว์โทเคนเต็ม): {alog_ch}\n"
+            f"{IC_SCAN} ยศที่ใช้ได้: {roles_tx}\n"
+            f"{IC_OFF} Maintenance: {maint_tx}"
         ),
         color=0x2B2D31,
     )
-    emb.set_footer(text=f"{IC_MAIN} made by tamarind_2007")
+    emb.set_footer(text=f"{IC_MOD} made by KINGPOK9")
     await interaction.response.send_message(embed=emb, view=AdminPanelView(), ephemeral=True)
 
 
